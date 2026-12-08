@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小倫定食 Xiao Lun Teishoku | 溫暖用心的日式定食</title>
+    <style>
+        /* CSS Variables */
+        :root {
+            --primary-oak: #8B5A2B;
+            --primary-dark: #4A2E16;
+            --bg-cream: #FAF6F0;
+            --bg-card: #FFFFFF;
+            --text-main: #2C2623;
+            --text-muted: #6E655F;
+            --accent-green: #6B7A59;
+            --accent-orange: #D97724;
+            --border-color: #EADECF;
+            --shadow-soft: 0 4px 15px rgba(74, 46, 22, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "PingFang TC", "Microsoft JhengHei", "Noto Serif TC", sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-main);
+            line-height: 1.8;
+            scroll-behavior: smooth;
+        }
+
+        /* Header & Navigation */
+        header {
+            position: sticky;
+            top: 0;
+            background-color: rgba(250, 246, 240, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.5rem;
+        }
+
+        .logo {
+            font-size: 1.35rem;
+            font-weight: bold;
+            color: var(--primary-dark);
+            text-decoration: none;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 500;
+            position: relative;
+            padding-bottom: 4px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary-oak);
+        }
+
+        .nav-links a.active::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--primary-oak);
+            border-radius: 2px;
+        }
+
+        /* Mobile Hamburger */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            justify-content: space-around;
+            width: 28px;
+            height: 22px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            z-index: 1010;
+        }
+
+        .hamburger span {
+            width: 100%;
+            height: 2.5px;
+            background-color: var(--primary-dark);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 4.5rem 1.5rem 3.5rem;
+            text-align: center;
+            background: linear-gradient(180deg, #FAF6F0 0%, #F2E8DC 100%);
+            position: relative;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background-color: var(--accent-green);
+            color: #ffffff;
+            padding: 0.35rem 1.1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 1.2rem;
+            font-weight: 500;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+            letter-spacing: 1.5px;
+        }
+
+        .hero p {
+            font-size: 1.08rem;
+            color: var(--text-muted);
+            max-width: 620px;
+            margin: 0 auto 2rem;
+        }
+
+        .hero-btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2.5rem;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--primary-oak);
+            color: #ffffff;
+            padding: 0.8rem 2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            background-color: transparent;
+            color: var(--primary-dark);
+            border: 2px solid var(--primary-oak);
+            padding: 0.75rem 1.8rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--primary-oak);
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        .hero-image-box {
+            max-width: 920px;
+            margin: 0 auto;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(74, 46, 22, 0.12);
+            border: 1px solid var(--border-color);
+        }
+
+        .hero-image-box img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* General Section */
+        section {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 4rem 1.5rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 1.8rem;
+            color: var(--primary-dark);
+            margin-bottom: 2.2rem;
+        }
+
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 45px;
+            height: 3px;
+            background-color: var(--accent-green);
+            margin: 0.6rem auto 0;
+            border-radius: 2px;
+        }
+
+        /* Brand Story Grid with Image */
+        .story-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            align-items: center;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .story-card {
+            background-color: var(--bg-card);
+            padding: 2.2rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-soft);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .story-card p {
+            margin-bottom: 1rem;
+            color: var(--text-main);
+            font-size: 1.05rem;
+        }
+
+        .story-img-box {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid var(--border-color);
+            height: 100%;
+            min-height: 300px;
+        }
+
+        .story-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Interactive Menu Section */
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 0.8rem;
+            margin-bottom: 2.2rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 0.6rem 1.4rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background-color: var(--primary-oak);
+            color: #ffffff;
+            border-color: var(--primary-oak);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .menu-item {
+            background-color: var(--bg-card);
+            border-radius: 12px;
+            padding: 1.8rem;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-soft);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            opacity: 1;
+        }
+
+        .menu-item.hide {
+            display: none;
+            opacity: 0;
+        }
+
+        .menu-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.6rem;
+        }
+
+        .menu-item h3 {
+            color: var(--primary-dark);
+            font-size: 1.25rem;
+        }
+
+        .menu-tag {
+            background-color: #E8F5E9;
+            color: var(--accent-green);
+            font-size: 0.78rem;
+            padding: 0.15rem 0.5rem;
+            border-radius: 4px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .menu-item p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .menu-price {
+            color: var(--accent-orange);
+            font-weight: bold;
+            font-size: 1.25rem;
+        }
+
+        .food-showcase-box {
+            margin-top: 2.5rem;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-soft);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            background: var(--bg-card);
+        }
+
+        .food-showcase-img img {
+            width: 100%;
+            height: 100%;
+            min-height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .food-showcase-desc {
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .food-showcase-desc h3 {
+            color: var(--primary-dark);
+            font-size: 1.3rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .food-showcase-desc p {
+            color: var(--text-muted);
+            font-size: 0.98rem;
+        }
+
+        /* Wait-time Calculator / Interactive Box */
+        .calculator-box {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2.2rem;
+            box-shadow: var(--shadow-soft);
+            max-width: 750px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .calc-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.2rem;
+            align-items: end;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: var(--primary-dark);
+            font-size: 0.95rem;
+        }
+
+        .form-group select, .form-group input {
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background-color: var(--bg-cream);
+            font-size: 1rem;
+            color: var(--text-main);
+            outline: none;
+        }
+
+        .form-group select:focus, .form-group input:focus {
+            border-color: var(--primary-oak);
+        }
+
+        .calc-result {
+            margin-top: 1.5rem;
+            padding: 1.2rem;
+            background-color: #FDF8F3;
+            border-left: 4px solid var(--primary-oak);
+            border-radius: 4px;
+            display: none;
+        }
+
+        .calc-result.show {
+            display: block;
+            animation: fadeIn 0.4s ease-in;
+        }
+
+        /* Google Maps Container */
+        .map-section {
+            background-color: var(--bg-card);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-soft);
+            overflow: hidden;
+            margin-top: 2.5rem;
+        }
+
+        .map-header {
+            padding: 1.5rem 1.8rem;
+            background-color: #FDF8F3;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .map-header h3 {
+            color: var(--primary-dark);
+            font-size: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .map-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background-color: var(--primary-oak);
+            color: #ffffff;
+            padding: 0.5rem 1.2rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .map-btn:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .map-iframe-container {
+            width: 100%;
+            height: 380px;
+            position: relative;
+        }
+
+        .map-iframe-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* FAQ Accordion */
+        .accordion {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .accordion-item {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .accordion-header {
+            width: 100%;
+            padding: 1.2rem 1.5rem;
+            background: none;
+            border: none;
+            text-align: left;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.2s;
+        }
+
+        .accordion-header:hover {
+            background-color: var(--bg-cream);
+        }
+
+        .accordion-icon {
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-item.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            padding: 0 1.5rem;
+            color: var(--text-muted);
+            font-size: 0.98rem;
+        }
+
+        .accordion-item.active .accordion-body {
+            max-height: 200px;
+            padding: 0.8rem 1.5rem 1.4rem;
+        }
+
+        /* Modal Popup */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(44, 38, 35, 0.6);
+            backdrop-filter: blur(4px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            width: 90%;
+            max-width: 480px;
+            padding: 2.2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            position: relative;
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .modal-overlay.active .modal-card {
+            transform: translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1.2rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-muted);
+        }
+
+        .modal-ticket {
+            background-color: var(--bg-cream);
+            border: 2px dashed var(--primary-oak);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.2rem 0;
+        }
+
+        .ticket-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary-oak);
+            letter-spacing: 2px;
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 46px;
+            height: 46px;
+            background-color: var(--primary-oak);
+            color: #ffffff;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 990;
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-dark);
+            color: #FAF6F0;
+            padding: 3.5rem 1.5rem 2rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.2rem;
+        }
+
+        .footer-col h4 {
+            color: #EADECF;
+            font-size: 1.15rem;
+            margin-bottom: 0.9rem;
+            border-left: 3px solid var(--accent-green);
+            padding-left: 0.5rem;
+        }
+
+        .footer-col p {
+            font-size: 0.92rem;
+            color: #D9CDBF;
+            margin-bottom: 0.4rem;
+        }
+
+        .notice-text {
+            color: #FFB74D !important;
+            font-size: 0.88rem;
+            margin-top: 0.4rem;
+            background-color: rgba(255, 183, 77, 0.12);
+            padding: 0.5rem 0.8rem;
+            border-radius: 4px;
+            border-left: 3px solid #FFB74D;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 2.8rem;
+            padding-top: 1.2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.85rem;
+            color: #A89B8C;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* RWD Mobile Optimized Styles */
+        @media (max-width: 768px) {
+            button, a, select, input {
+                touch-action: manipulation;
+                -webkit-tap-highlight-color: transparent;
+            }
+
+            select, input, button {
+                font-size: 16px !important;
+                min-height: 48px;
+            }
+
+            .hamburger { display: flex; }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 75%;
+                max-width: 300px;
+                height: 100vh;
+                background-color: var(--bg-cream);
+                flex-direction: column;
+                padding: 6rem 2rem;
+                gap: 2rem;
+                box-shadow: -5px 0 20px rgba(0,0,0,0.1);
+                transition: right 0.3s ease;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .hero { padding: 3rem 1.2rem 2.5rem; }
+            .hero h1 { font-size: 1.65rem; }
+
+            .hero-btn-group {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .hero-btn-group .btn-primary,
+            .hero-btn-group .btn-secondary {
+                width: 100%;
+                text-align: center;
+            }
+
+            .menu-tabs {
+                justify-content: flex-start;
+                overflow-x: auto;
+                white-space: nowrap;
+                padding-bottom: 0.8rem;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .menu-tabs::-webkit-scrollbar { display: none; }
+
+            .tab-btn { flex: 0 0 auto; }
+
+            .modal-overlay { align-items: flex-end; }
+            .modal-card {
+                width: 100% !important;
+                max-width: 100% !important;
+                border-radius: 20px 20px 0 0 !important;
+                padding: 2rem 1.5rem 2.5rem;
+                transform: translateY(100%);
+            }
+            .modal-overlay.active .modal-card { transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header id="header">
+        <div class="nav-container">
+            <a href="#" class="logo">🍱 小倫定食 Xiao Lun Teishoku</a>
+            <button class="hamburger" id="hamburger" aria-label="切換選單">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#story" class="nav-item">品牌故事</a></li>
+                <li><a href="#menu" class="nav-item">菜單與特色</a></li>
+                <li><a href="#waitlist" class="nav-item">候位預估</a></li>
+                <li><a href="#map-container" class="nav-item">地圖地標</a></li>
+                <li><a href="#faq" class="nav-item">常見問題</a></li>
+                <li><a href="#info" class="nav-item">門市資訊</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <span class="hero-tag">日式定食．新鮮現做</span>
+        <h1>在忙碌的日子裡，好好吃上一頓飯</h1>
+        <p>提供簡單、溫暖又用心的日式定食，讓每位來到小倫定食的家庭與上班族，都能感受回到熟悉餐桌般的溫柔與滿足。</p>
+        <div class="hero-btn-group">
+            <a href="#menu" class="btn-primary">瀏覽熱門菜單</a>
+            <button class="btn-secondary" id="btn-quick-queue">線上模擬取號</button>
+        </div>
+        <div class="hero-image-box">
+            <img src="images/hero_teishoku_set.png" alt="小倫定食特選豐盛日式定食套餐">
+        </div>
+    </section>
+
+    <!-- Brand Story Section -->
+    <section id="story">
+        <h2 class="section-title">品牌故事</h2>
+        <div class="story-grid">
+            <div class="story-card">
+                <p><strong>「小倫」</strong>代表著親切與人情味，而<strong>「定食」</strong>則代表著一份完整、踏實且營養均衡的一餐。</p>
+                <p>我們希望為每個忙碌的日子提供一份簡單、溫暖又用心的美味，讓每一位蒞臨的客人都能在此放鬆卸下疲憊。</p>
+                <p>堅持使用新鮮食材、現點現做，保留食材最純粹的風味，做出一吃再吃的幸福感受。</p>
+            </div>
+            <div class="story-img-box">
+                <img src="images/restaurant_interior.png" alt="小倫定食溫暖木質日式內用空間">
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Menu Section -->
+    <section id="menu">
+        <h2 class="section-title">美味定食與特色</h2>
+
+        <!-- Filter Tabs -->
+        <div class="menu-tabs">
+            <button class="tab-btn active" data-category="all">全部餐點</button>
+            <button class="tab-btn" data-category="teishoku">人氣經典定食</button>
+            <button class="tab-btn" data-category="seasonal">季節限定</button>
+            <button class="tab-btn" data-category="sides">單點與飲料</button>
+        </div>
+
+        <!-- Menu Cards Grid -->
+        <div class="menu-grid" id="menu-grid">
+            <div class="menu-item" data-category="teishoku">
+                <div>
+                    <div class="menu-item-header">
+                        <h3>招牌日式唐揚雞定食</h3>
+                        <span class="menu-tag">熱銷 Top 1</span>
+                    </div>
+                    <p>特選去骨雞腿肉秘製醃漬，現點現炸外酥內嫩。附香 Q 白飯、日式味噌湯及三款每日手作精緻小菜。</p>
+                </div>
+                <div class="menu-price">NT$ 240</div>
+            </div>
+
+            <div class="menu-item" data-category="teishoku">
+                <div>
+                    <div class="menu-item-header">
+                        <h3>鹽烤挪威鮭魚定食</h3>
+                        <span class="menu-tag">健康首選</span>
+                    </div>
+                    <p>嚴選挪威高油脂鮭魚，薄鹽慢火香煎至金黃酥脆。附香 Q 白飯、日式味噌湯及精緻季節小菜。</p>
+                </div>
+                <div class="menu-price">NT$ 280</div>
+            </div>
+
+            <div class="menu-item" data-category="teishoku">
+                <div>
+                    <div class="menu-item-header">
+                        <h3>日式薑汁燒肉定食</h3>
+                        <span class="menu-tag">上班族最愛</span>
+                    </div>
+                    <p>嚴選優質豚肉片佐以特調微甜薑汁醬香炒，極致下飯。附香 Q 白飯、日式味噌湯與手作小菜。</p>
+                </div>
+                <div class="menu-price">NT$ 220</div>
+            </div>
+
+            <div class="menu-item" data-category="seasonal">
+                <div>
+                    <div class="menu-item-header">
+                        <h3>秋旬野菇蒸鱸魚定食</h3>
+                        <span class="menu-tag">季節限定</span>
+                    </div>
+                    <p>秋季限定！極鮮鱸魚搭配綜合野菇清蒸，鎖住天然甘甜口感。隨餐附經典定食組合。</p>
+                </div>
+                <div class="menu-price">NT$ 300</div>
+            </div>
+
+            <div class="menu-item" data-category="sides">
+                <div>
+                    <div class="menu-item-header">
+                        <h3>日式手作高樹玉子燒</h3>
+                        <span class="menu-tag">單點推薦</span>
+                    </div>
+                    <p>每日高湯新鮮現打慢火層層堆疊，口感綿密柔軟，帶著些微柴魚高湯甘甜。</p>
+                </div>
+                <div class="menu-price">NT$ 80</div>
+            </div>
+
+            <div class="menu-item" data-category="sides">
+                <div>
+                    <div class="menu-item-header">
+                        <h3>小倫手作鮮綠靜岡抹茶</h3>
+                        <span class="menu-tag">特調冷飲</span>
+                    </div>
+                    <p>選用日本靜岡特級抹茶粉，搭配濃郁香醇鮮奶，甜度適中解膩。</p>
+                </div>
+                <div class="menu-price">NT$ 70</div>
+            </div>
+        </div>
+
+        <!-- Food & Drinks Showcase -->
+        <div class="food-showcase-box">
+            <div class="food-showcase-img">
+                <img src="images/side_dishes_and_matcha.png" alt="日式手作玉子燒與鮮綠靜岡抹茶">
+            </div>
+            <div class="food-showcase-desc">
+                <h3>嚴選手作單點與特調飲品</h3>
+                <p>除了豐盛飽足的主餐定食外，我們每日準備層層堆疊綿密的日式玉子燒與特調鮮綠靜岡抹茶鮮奶，為您的餐點增添一份美好的甜美收尾。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wait-time Calculator & Queue Section -->
+    <section id="waitlist">
+        <h2 class="section-title">現場候位時間預估</h2>
+        <div class="calculator-box">
+            <p style="text-align: center; color: var(--text-muted); margin-bottom: 1.5rem;">
+                本店採<strong>現場候位制</strong>，您可以在此預先輸入用餐人數與預計到達時段，計算平均等候時間。
+            </p>
+            <form id="calc-form" class="calc-form">
+                <div class="form-group">
+                    <label for="party-size">用餐人數</label>
+                    <select id="party-size" required>
+                        <option value="1">1 人 (吧檯位)</option>
+                        <option value="2" selected>2 人</option>
+                        <option value="4">3–4 人 (標準桌)</option>
+                        <option value="6">5 人以上 (多人群組)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="time-slot">預計到店時段</label>
+                    <select id="time-slot" required>
+                        <option value="early">平日離峰 (07:00–11:00 / 14:00–17:00)</option>
+                        <option value="peak" selected>用餐尖峰 (11:30–13:30 / 17:30–20:00)</option>
+                        <option value="late">晚間離峰 (20:00–21:30)</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-primary" style="height: 48px;">開始試算</button>
+            </form>
+
+            <div class="calc-result" id="calc-result">
+                <h4 style="color: var(--primary-dark); font-size: 1.1rem; margin-bottom: 0.4rem;" id="calc-title">預估等候時間</h4>
+                <p id="calc-desc" style="color: var(--text-main); font-size: 1rem;"></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Google Maps Integration Section -->
+    <section id="map-container">
+        <h2 class="section-title">Google 地圖與門市位置</h2>
+        <div class="map-section">
+            <div class="map-header">
+                <h3>📍 小倫定食 台中門市地圖</h3>
+                <a href="https://maps.google.com/?q=台中市北區" target="_blank" rel="noopener noreferrer" class="map-btn">
+                    🗺️ 開啟 Google 地圖開啟導航
+                </a>
+            </div>
+            <div class="map-iframe-container">
+                <iframe 
+                    title="小倫定食 Google 地圖"
+                    src="https://maps.google.com/maps?q=%E5%8F%B0%E4%B8%AD%E5%B8%82%E5%8C%97%E5%8D%80&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Accordion Section -->
+    <section id="faq">
+        <h2 class="section-title">常見問題與說明</h2>
+        <div class="accordion">
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    <span>Q1. 可以預先電話或線上訂位嗎？</span>
+                    <span class="accordion-icon">▼</span>
+                </button>
+                <div class="accordion-body">
+                    為了維護餐點新鮮與現場候位順序，本店目前主要採<strong>現場候位制度</strong>。若有大組家庭聚餐（6人以上），建議提前於非尖峰時段致電洽詢。
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    <span>Q2. 門市位置與行動不便者說明？</span>
+                    <span class="accordion-icon">▼</span>
+                </button>
+                <div class="accordion-body">
+                    小倫定食位於<strong>2 樓</strong>空間，由於建築年份限制，目前<strong>尚無電梯設施</strong>。若有攜帶推車或長者同行，請於到達 1 樓時聯繫服務人員協助。
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    <span>Q3. 請問有提供素食定食嗎？</span>
+                    <span class="accordion-icon">▼</span>
+                </button>
+                <div class="accordion-body">
+                    我們提供蛋奶素可食的「日式高湯野菇玉子燒」及蔬食手作小菜。由於高湯部分含有昆布與柴魚元素，全素顧客建議先與服務人員確認食材調整。
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    <span>Q4. 附近停車方便嗎？</span>
+                    <span class="accordion-icon">▼</span>
+                </button>
+                <div class="accordion-body">
+                    門市周邊設有公共機車停車格；若是開車前往，建議停放於步行約 3-5 分鐘的市立付費停車場。
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer & Info Section -->
+    <footer id="info">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>小倫定食 Xiao Lun Teishoku</h4>
+                <p>📍 地址：台中市北區示意巷 25 號 2 樓</p>
+                <p>📞 電話：<a href="tel:0400000000" style="color: inherit; text-decoration: underline;">04-0000-0000</a></p>
+                <p>📷 IG：@littletree_yoga_demo</p>
+                <p class="notice-text">※ 門市位於 2 樓，目前尚無電梯設施，敬請見諒。</p>
+            </div>
+            <div class="footer-col">
+                <h4>營業時間</h4>
+                <p>週一至週六：07:00 – 22:00</p>
+                <p>週日：固定公休</p>
+                <p style="margin-top: 0.8rem; font-size: 0.85rem; color: #A89B8C;">最後點餐時間：21:00</p>
+            </div>
+            <div class="footer-col">
+                <h4>交通與停車指引</h4>
+                <p>🚍 公車：搭乘台中市公車至「示意巷口」站下車步行約 6 分鐘。</p>
+                <p>🛵 機車：門市樓下與周邊設有機車停車格。</p>
+                <p>🚗 汽車：建議停放於周邊付費汽車停車場。</p>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 小倫定食 Xiao Lun Teishoku. All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- Interactive Queue Modal -->
+    <div class="modal-overlay" id="queue-modal">
+        <div class="modal-card">
+            <button class="modal-close" id="modal-close">&times;</button>
+            <h3 style="color: var(--primary-dark); font-size: 1.4rem;">現場模擬叫號卡</h3>
+            <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 0.3rem;">感謝您選擇小倫定食，這是您的模擬候位號碼</p>
+            
+            <div class="modal-ticket">
+                <div style="font-size: 0.9rem; color: var(--text-muted);">目前叫號狀態</div>
+                <div class="ticket-number" id="ticket-number">A-018</div>
+                <div style="font-size: 0.85rem; color: var(--accent-green); margin-top: 0.3rem;" id="ticket-info">前方尚有 3 組客人，預估等候 15 分鐘</div>
+            </div>
+
+            <p style="font-size: 0.85rem; color: var(--text-muted);">請留意現場唱號，現點現做美味值得等待！</p>
+            <button class="btn-primary" id="modal-confirm" style="margin-top: 1.2rem; width: 100%;">確定收下號碼牌</button>
+        </div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="back-to-top" title="回到頂部">▲</button>
+
+    <!-- JavaScript Interactive Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // 1. 手機版漢堡選單切換 (Mobile Navigation Toggle)
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.getElementById('nav-links');
+            const navItems = document.querySelectorAll('.nav-item');
+
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('active');
+                navLinks.classList.toggle('active');
+            });
+
+            navItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    hamburger.classList.remove('active');
+                    navLinks.classList.remove('active');
+                });
+            });
+
+            // 2. 導覽列 Active 狀態滾動追蹤 (ScrollSpy)
+            const sections = document.querySelectorAll('section, footer');
+            const navLinksList = document.querySelectorAll('.nav-links a');
+
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop - 120;
+                    if (window.scrollY >= sectionTop) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinksList.forEach(a => {
+                    a.classList.remove('active');
+                    if (a.getAttribute('href') === `#${current}`) {
+                        a.classList.add('active');
+                    }
+                });
+
+                // Back to top button visibility
+                const backToTopBtn = document.getElementById('back-to-top');
+                if (window.scrollY > 300) {
+                    backToTopBtn.classList.add('show');
+                } else {
+                    backToTopBtn.classList.remove('show');
+                }
+            });
+
+            // 回頂部功能
+            document.getElementById('back-to-top').addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // 3. 菜單分類篩選切換 (Interactive Menu Tabs)
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const menuItems = document.querySelectorAll('.menu-item');
+
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+
+                    const category = btn.getAttribute('data-category');
+
+                    menuItems.forEach(item => {
+                        if (category === 'all' || item.getAttribute('data-category') === category) {
+                            item.classList.remove('hide');
+                        } else {
+                            item.classList.add('hide');
+                        }
+                    });
+                });
+            });
+
+            // 4. 現場候位時間計算器 (Wait-time Calculator)
+            const calcForm = document.getElementById('calc-form');
+            const calcResult = document.getElementById('calc-result');
+            const calcTitle = document.getElementById('calc-title');
+            const calcDesc = document.getElementById('calc-desc');
+
+            calcForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const partySize = parseInt(document.getElementById('party-size').value);
+                const timeSlot = document.getElementById('time-slot').value;
+
+                let minutes = 10;
+                let status = '順暢';
+
+                if (timeSlot === 'peak') {
+                    if (partySize >= 5) {
+                        minutes = 35;
+                        status = '較為壅塞';
+                    } else if (partySize >= 3) {
+                        minutes = 25;
+                        status = '熱門時段';
+                    } else {
+                        minutes = 15;
+                        status = '穩定輪替';
+                    }
+                } else if (timeSlot === 'early') {
+                    minutes = partySize > 4 ? 15 : 5;
+                    status = '快速入座';
+                } else {
+                    minutes = 10;
+                    status = '舒適空閒';
+                }
+
+                calcTitle.textContent = `💡 預估等候時間：約 ${minutes} 分鐘 (${status})`;
+                calcDesc.innerHTML = `您選擇的是 <strong>${partySize} 人</strong> 用餐，時段狀況為 <strong>${status}</strong>。進入店內請向服務人員登記現場候位，我們將盡快為您安排座位。`;
+                calcResult.classList.add('show');
+            });
+
+            // 5. 模擬取號 Modal 彈窗控制 (Interactive Modal)
+            const queueBtn = document.getElementById('btn-quick-queue');
+            const queueModal = document.getElementById('queue-modal');
+            const modalClose = document.getElementById('modal-close');
+            const modalConfirm = document.getElementById('modal-confirm');
+            const ticketNumber = document.getElementById('ticket-number');
+
+            queueBtn.addEventListener('click', () => {
+                const randomNum = Math.floor(Math.random() * 20) + 10;
+                ticketNumber.textContent = `A-0${randomNum}`;
+                queueModal.classList.add('active');
+            });
+
+            const closeModal = () => {
+                queueModal.classList.remove('active');
+            };
+
+            modalClose.addEventListener('click', closeModal);
+            modalConfirm.addEventListener('click', () => {
+                alert('已為您下載模擬號碼牌，實際入座狀況請以現場工作人員唱號為準！');
+                closeModal();
+            });
+
+            queueModal.addEventListener('click', (e) => {
+                if (e.target === queueModal) closeModal();
+            });
+
+            // 6. 常見問題摺疊選單 (FAQ Accordion)
+            const accordionHeaders = document.querySelectorAll('.accordion-header');
+
+            accordionHeaders.forEach(header => {
+                header.addEventListener('click', () => {
+                    const item = header.parentElement;
+                    const isActive = item.classList.contains('active');
+
+                    // 關閉其他項目
+                    document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('active'));
+
+                    if (!isActive) {
+                        item.classList.add('active');
+                    }
+                });
+            });
+
+        });
+    </script>
+</body>
+</html>
